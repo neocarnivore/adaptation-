@@ -856,6 +856,29 @@ header{
 }
 
 </style>
+<style id="preview-finish">
+body.light {
+  --acc:#078365;
+  --muted:#546679;
+  --border:#dce5ed;
+  --header:rgba(246,248,251,.95);
+}
+body.light .card { box-shadow:0 3px 12px rgba(23,40,57,.065); }
+body:not(.light) {
+  --muted:#a7b4c4;
+  --header:rgba(11,11,15,.95);
+  background:var(--bg);
+}
+html:has(body:not(.light)) { background:var(--bg); }
+body header {
+  background:var(--header);
+  -webkit-backdrop-filter:blur(10px);
+  backdrop-filter:blur(10px);
+}
+body .wrap .footerNote { color:var(--muted) !important; }
+body.light .footerNote a { color:#1468bd; }
+body:not(.light) :is(#calcBtn,.tab button.active,.segBtn.active,.chartBtns button.active,.weekMenu button.active,.tip) { color:#082d25; }
+</style>
 </head>
 <body>
 <div id="neoOpening" aria-hidden="true">
