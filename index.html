@@ -73,7 +73,7 @@ body:not(.light){
     position:sticky;top:0;z-index:1000;
     display:flex;justify-content:space-between;align-items:center;gap:8px;
     padding:16px 14px 6px;font-weight:800;font-size:clamp(16px,2.4vw,20px);
-    background:var(--bg);
+    background:linear-gradient(180deg,var(--bg),rgba(0,0,0,0.0));
     border-bottom:1px solid var(--border);
     backdrop-filter:saturate(1.1);
   }
@@ -124,7 +124,7 @@ body:not(.light){
   .chartCard{display:flex;flex-direction:column;align-items:center;position:relative}
   .chartHeader{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:6px 0 10px}
   .chartBtns{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
-  .chartBtns button{width:auto;background:transparent;border:1px solid var(--border);color:var(--text)}
+  .chartBtns button{background:transparent;border:1px solid var(--border);color:var(--text)}
   .chartBtns button.active{background:var(--acc);color:#fff;border-color:transparent}
   canvas{width:min(820px,100%);height:auto;display:block;border-radius:10px;margin:0 auto}
 
@@ -135,22 +135,20 @@ body:not(.light){
     font-size:11px;pointer-events:none;transform:translate(-50%,-110%);white-space:nowrap
   }
 
-  .footerNote{color:var(--text)}
+  .footerNote{color:#000 !important}
   .light .footerNote{color:#000 !important}
   .footerNote a{color:var(--p);text-decoration:underline}
 
   /* 日程選択（美観アップ） */
   .scheduleGrid{
-    display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:start
+    display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start
   }
   .btnGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:4px}
   #dayList .btnGrid{grid-template-columns:repeat(7,minmax(0,1fr))}
   .segTitle{font-size:12px;color:var(--muted);letter-spacing:.02em;margin:2px 0 8px}
-  #weekList.btnGrid{grid-template-columns:repeat(auto-fit,minmax(54px,1fr))}
   .segBtn{
-    white-space:nowrap;
     background:transparent;border:1px solid var(--border);color:var(--text);
-    padding:10px 4px;border-radius:12px;cursor:pointer;transition:.15s transform,.15s box-shadow
+    padding:10px 12px;border-radius:12px;cursor:pointer;transition:.15s transform,.15s box-shadow
   }
   .segBtn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(0,0,0,.18)}
   .segBtn.active{background:var(--acc);color:#fff;border-color:transparent}
@@ -857,19 +855,6 @@ header{
   font-size:20px;
 }
 
-/* 小さな画面でもタイトル・条件呼び出し・テーマを一行に収める */
-.plannerName, .plannerControls button{flex:none;white-space:nowrap}
-.plannerControls{display:flex;align-items:center;gap:6px;min-width:0}
-#presetSelect{min-width:0;width:auto;max-width:140px;padding:8px 6px}
-@media (max-width:400px){
-  header{padding-inline:10px;font-size:clamp(13px,3.85vw,15px);gap:5px}
-  .plannerControls{gap:4px}
-  .plannerControls button, #presetSelect{font-size:12px;min-height:36px}
-}
-@media (max-width:359px){
-  header{padding-inline:6px}
-  .plannerControls button, #presetSelect{padding-inline:5px !important}
-}
 </style>
 </head>
 <body>
@@ -884,16 +869,16 @@ header{
 </div>
 <div id="neoActionFx" aria-hidden="true"></div>
 <header>
-  <div class="plannerName">
+  <div style="display:flex;align-items:center;gap:8px;min-width:0">
     <div>移行食プランナー🥑</div>
   </div>
 
-  <div class="plannerControls">
-    <select id="presetSelect">
+  <div style="display:flex;align-items:center;gap:8px">
+    <select id="presetSelect" style="width:auto;max-width:140px;padding:8px 10px">
       <option value="">条件呼び出し</option>
     </select>
-    <button id="presetManageBtn" type="button" style="width:auto;padding:8px 10px;background:transparent;border:1px solid var(--border);color:var(--text);border-radius:10px;transition:transform .12s ease,background .16s ease,border-color .16s ease">⋯</button>
-    <button id="themeToggle" style="width:auto;padding:8px 10px;background:transparent;border:1px solid var(--border);color:var(--text)">🌙/☀︎</button>
+    <button id="presetManageBtn" type="button" style="width:auto;padding:8px 12px;background:transparent;border:1px solid var(--border);color:var(--text);border-radius:10px;transition:transform .12s ease,background .16s ease,border-color .16s ease">⋯</button>
+    <button id="themeToggle" style="width:auto;padding:8px 12px;background:transparent;border:1px solid var(--border);color:var(--text)">🌙/☀︎</button>
   </div>
 </header>
 
@@ -1802,13 +1787,13 @@ document.addEventListener("touchend", function(e){
         </button>
         <div class="foodListContent">
           <div class="foodListContentInner">
-            <div class="foodSubItem"><button type="button" class="foodSubBtn" data-tone="p"><span class="foodSubLabel">牛肉</span><span class="foodSubArrow" aria-hidden="true"></span></button><div class="foodSubContent"><div class="foodSubContentInner"><p class="foodLeaf">肩ロース / サーロイン / リブロース / バラ / モモ / ひき肉 / スネ / タン / スジ / ハツ / レバー / ミノ / ハラミ / センマイ / ハチノス / テール</p></div></div></div>
-            <div class="foodSubItem"><button type="button" class="foodSubBtn" data-tone="p"><span class="foodSubLabel">豚肉</span><span class="foodSubArrow" aria-hidden="true"></span></button><div class="foodSubContent"><div class="foodSubContentInner"><p class="foodLeaf">肩ロース / バラ / ヒレ / モモ / ホルモン / 豚トロ / ひき肉 / 軟骨 / レバー / ハツ / ガツ / スペアリブ / ミミガー / テビチ（豚足） / アンダカシー</p></div></div></div>
-            <div class="foodSubItem"><button type="button" class="foodSubBtn" data-tone="p"><span class="foodSubLabel">鶏肉</span><span class="foodSubArrow" aria-hidden="true"></span></button><div class="foodSubContent"><div class="foodSubContentInner"><p class="foodLeaf">もも / むね / ひき肉 / 手先 / 手元 / ぼんじり / ササミ / 砂肝 / レバー / ハツ / 軟骨 / 皮</p></div></div></div>
-            <div class="foodSubItem"><button type="button" class="foodSubBtn" data-tone="p"><span class="foodSubLabel">羊肉</span><span class="foodSubArrow" aria-hidden="true"></span></button><div class="foodSubContent"><div class="foodSubContentInner"><p class="foodLeaf">ラムチョップ / 肩 / モモ / 挽肉 / マトン各部位</p></div></div></div>
-            <div class="foodSubItem"><button type="button" class="foodSubBtn" data-tone="p"><span class="foodSubLabel">馬肉</span><span class="foodSubArrow" aria-hidden="true"></span></button><div class="foodSubContent"><div class="foodSubContentInner"><p class="foodLeaf">赤身 / たてがみ / ハツ / レバー</p></div></div></div>
-            <div class="foodSubItem"><button type="button" class="foodSubBtn" data-tone="p"><span class="foodSubLabel">ジビエ</span><span class="foodSubArrow" aria-hidden="true"></span></button><div class="foodSubContent"><div class="foodSubContentInner"><p class="foodLeaf">鹿（ロース・モモ・レバー） / 猪 / 鴨 / 兎 etc.</p></div></div></div>
-            <div class="foodSubItem"><button type="button" class="foodSubBtn" data-tone="p"><span class="foodSubLabel">加工肉（無添加）</span><span class="foodSubArrow" aria-hidden="true"></span></button><div class="foodSubContent"><div class="foodSubContentInner"><p class="foodLeaf">生ハム / ベーコン / ソーセージ / サラミ</p></div></div></div>
+            <div class="foodSubItem"><button type="button" class="foodSubBtn" data-tone="p"><span class="foodSubLabel">???</span><span class="foodSubArrow" aria-hidden="true"></span></button><div class="foodSubContent"><div class="foodSubContentInner"><p class="foodLeaf">??? / ??? / ??? / ??? / ??? / ??? / ??? / ??? / ??? / ??? / ??? / ??? / ??? / ??? / ??? / ???</p></div></div></div>
+            <div class="foodSubItem"><button type="button" class="foodSubBtn" data-tone="p"><span class="foodSubLabel">???</span><span class="foodSubArrow" aria-hidden="true"></span></button><div class="foodSubContent"><div class="foodSubContentInner"><p class="foodLeaf">??? / ??? / ??? / ??? / ??? / ??? / ??? / ??? / ??? / ??? / ??? / ??? / ??? / ??? / ???</p></div></div></div>
+            <div class="foodSubItem"><button type="button" class="foodSubBtn" data-tone="p"><span class="foodSubLabel">???</span><span class="foodSubArrow" aria-hidden="true"></span></button><div class="foodSubContent"><div class="foodSubContentInner"><p class="foodLeaf">??? / ??? / ??? / ??? / ??? / ??? / ??? / ??? / ??? / ??? / ??? / ???</p></div></div></div>
+            <div class="foodSubItem"><button type="button" class="foodSubBtn" data-tone="p"><span class="foodSubLabel">???</span><span class="foodSubArrow" aria-hidden="true"></span></button><div class="foodSubContent"><div class="foodSubContentInner"><p class="foodLeaf">??? / ??? / ??? / ??? / ???</p></div></div></div>
+            <div class="foodSubItem"><button type="button" class="foodSubBtn" data-tone="p"><span class="foodSubLabel">???</span><span class="foodSubArrow" aria-hidden="true"></span></button><div class="foodSubContent"><div class="foodSubContentInner"><p class="foodLeaf">??? / ??? / ??? / ???</p></div></div></div>
+            <div class="foodSubItem"><button type="button" class="foodSubBtn" data-tone="p"><span class="foodSubLabel">???</span><span class="foodSubArrow" aria-hidden="true"></span></button><div class="foodSubContent"><div class="foodSubContentInner"><p class="foodLeaf">??? / ??? / ??? / ???</p></div></div></div>
+            <div class="foodSubItem"><button type="button" class="foodSubBtn" data-tone="p"><span class="foodSubLabel">???</span><span class="foodSubArrow" aria-hidden="true"></span></button><div class="foodSubContent"><div class="foodSubContentInner"><p class="foodLeaf">??? / ??? / ??? / ???</p></div></div></div>
           </div>
         </div>
       </div>
@@ -1824,14 +1809,14 @@ document.addEventListener("touchend", function(e){
         </button>
         <div class="foodListContent">
           <div class="foodListContentInner">
-            <div class="foodSubItem"><button type="button" class="foodSubBtn" data-tone="p"><span class="foodSubLabel">青魚</span><span class="foodSubArrow" aria-hidden="true"></span></button><div class="foodSubContent"><div class="foodSubContentInner"><p class="foodLeaf">サバ / イワシ / サンマ / アジ / サワラ / ニシン / ブリ / カツオ</p></div></div></div>
-            <div class="foodSubItem"><button type="button" class="foodSubBtn" data-tone="p"><span class="foodSubLabel">白身魚</span><span class="foodSubArrow" aria-hidden="true"></span></button><div class="foodSubContent"><div class="foodSubContentInner"><p class="foodLeaf">タラ / カレイ / ヒラメ / スズキ / タイ / メバル / アイナメ</p></div></div></div>
-            <div class="foodSubItem"><button type="button" class="foodSubBtn" data-tone="p"><span class="foodSubLabel">赤身魚</span><span class="foodSubArrow" aria-hidden="true"></span></button><div class="foodSubContent"><div class="foodSubContentInner"><p class="foodLeaf">マグロ（赤身・トロ） / カツオ / サーモン / マス</p></div></div></div>
-            <div class="foodSubItem"><button type="button" class="foodSubBtn" data-tone="p"><span class="foodSubLabel">小魚</span><span class="foodSubArrow" aria-hidden="true"></span></button><div class="foodSubContent"><div class="foodSubContentInner"><p class="foodLeaf">シシャモ / ワカサギ / キビナゴ / シラス / ちりめんじゃこ / イカナゴ</p></div></div></div>
-            <div class="foodSubItem"><button type="button" class="foodSubBtn" data-tone="p"><span class="foodSubLabel">干物</span><span class="foodSubArrow" aria-hidden="true"></span></button><div class="foodSubContent"><div class="foodSubContentInner"><p class="foodLeaf">アジ / ホッケ / サンマ / カマス / ノドグロ</p></div></div></div>
-            <div class="foodSubItem"><button type="button" class="foodSubBtn" data-tone="p"><span class="foodSubLabel">貝類</span><span class="foodSubArrow" aria-hidden="true"></span></button><div class="foodSubContent"><div class="foodSubContentInner"><p class="foodLeaf">アサリ / シジミ / ハマグリ / ホタテ / サザエ / アワビ / ムール貝</p></div></div></div>
-            <div class="foodSubItem"><button type="button" class="foodSubBtn" data-tone="p"><span class="foodSubLabel">甲殻類</span><span class="foodSubArrow" aria-hidden="true"></span></button><div class="foodSubContent"><div class="foodSubContentInner"><p class="foodLeaf">エビ / カニ（ズワイ・タラバ） / シャコ</p></div></div></div>
-            <div class="foodSubItem"><button type="button" class="foodSubBtn" data-tone="p"><span class="foodSubLabel">軟体類</span><span class="foodSubArrow" aria-hidden="true"></span></button><div class="foodSubContent"><div class="foodSubContentInner"><p class="foodLeaf">イカ（スルメ・ヤリ・ケンサキ） / タコ（真ダコ・イイダコ）</p></div></div></div>
+            <div class="foodSubItem"><button type="button" class="foodSubBtn" data-tone="p"><span class="foodSubLabel">???</span><span class="foodSubArrow" aria-hidden="true"></span></button><div class="foodSubContent"><div class="foodSubContentInner"><p class="foodLeaf">??? / ??? / ??? / ??? / ??? / ??? / ??? / ???</p></div></div></div>
+            <div class="foodSubItem"><button type="button" class="foodSubBtn" data-tone="p"><span class="foodSubLabel">???</span><span class="foodSubArrow" aria-hidden="true"></span></button><div class="foodSubContent"><div class="foodSubContentInner"><p class="foodLeaf">??? / ??? / ??? / ??? / ??? / ??? / ???</p></div></div></div>
+            <div class="foodSubItem"><button type="button" class="foodSubBtn" data-tone="p"><span class="foodSubLabel">???</span><span class="foodSubArrow" aria-hidden="true"></span></button><div class="foodSubContent"><div class="foodSubContentInner"><p class="foodLeaf">??? / ??? / ??? / ???</p></div></div></div>
+            <div class="foodSubItem"><button type="button" class="foodSubBtn" data-tone="p"><span class="foodSubLabel">???</span><span class="foodSubArrow" aria-hidden="true"></span></button><div class="foodSubContent"><div class="foodSubContentInner"><p class="foodLeaf">??? / ??? / ??? / ??? / ??? / ???</p></div></div></div>
+            <div class="foodSubItem"><button type="button" class="foodSubBtn" data-tone="p"><span class="foodSubLabel">???</span><span class="foodSubArrow" aria-hidden="true"></span></button><div class="foodSubContent"><div class="foodSubContentInner"><p class="foodLeaf">??? / ??? / ??? / ??? / ???</p></div></div></div>
+            <div class="foodSubItem"><button type="button" class="foodSubBtn" data-tone="p"><span class="foodSubLabel">???</span><span class="foodSubArrow" aria-hidden="true"></span></button><div class="foodSubContent"><div class="foodSubContentInner"><p class="foodLeaf">??? / ??? / ??? / ??? / ??? / ??? / ???</p></div></div></div>
+            <div class="foodSubItem"><button type="button" class="foodSubBtn" data-tone="p"><span class="foodSubLabel">???</span><span class="foodSubArrow" aria-hidden="true"></span></button><div class="foodSubContent"><div class="foodSubContentInner"><p class="foodLeaf">??? / ??? / ???</p></div></div></div>
+            <div class="foodSubItem"><button type="button" class="foodSubBtn" data-tone="p"><span class="foodSubLabel">???</span><span class="foodSubArrow" aria-hidden="true"></span></button><div class="foodSubContent"><div class="foodSubContentInner"><p class="foodLeaf">??? / ???</p></div></div></div>
           </div>
         </div>
       </div>
@@ -1847,9 +1832,9 @@ document.addEventListener("touchend", function(e){
         </button>
         <div class="foodListContent">
           <div class="foodListContentInner">
-            <div class="foodSubItem"><button type="button" class="foodSubBtn" data-tone="f"><span class="foodSubLabel">鶏卵</span><span class="foodSubArrow" aria-hidden="true"></span></button><div class="foodSubContent"><div class="foodSubContentInner"><p class="foodLeaf">白玉 / 赤玉</p></div></div></div>
-            <div class="foodSubItem"><button type="button" class="foodSubBtn" data-tone="f"><span class="foodSubLabel">うずら卵</span><span class="foodSubArrow" aria-hidden="true"></span></button><div class="foodSubContent"><div class="foodSubContentInner"><p class="foodLeaf">うずら卵</p></div></div></div>
-            <div class="foodSubItem"><button type="button" class="foodSubBtn" data-tone="f"><span class="foodSubLabel">アヒル卵</span><span class="foodSubArrow" aria-hidden="true"></span></button><div class="foodSubContent"><div class="foodSubContentInner"><p class="foodLeaf">アヒル卵</p></div></div></div>
+            <div class="foodSubItem"><button type="button" class="foodSubBtn" data-tone="f"><span class="foodSubLabel">???</span><span class="foodSubArrow" aria-hidden="true"></span></button><div class="foodSubContent"><div class="foodSubContentInner"><p class="foodLeaf">??? / ???</p></div></div></div>
+            <div class="foodSubItem"><button type="button" class="foodSubBtn" data-tone="f"><span class="foodSubLabel">???</span><span class="foodSubArrow" aria-hidden="true"></span></button><div class="foodSubContent"><div class="foodSubContentInner"><p class="foodLeaf">???</p></div></div></div>
+            <div class="foodSubItem"><button type="button" class="foodSubBtn" data-tone="f"><span class="foodSubLabel">???</span><span class="foodSubArrow" aria-hidden="true"></span></button><div class="foodSubContent"><div class="foodSubContentInner"><p class="foodLeaf">???</p></div></div></div>
           </div>
         </div>
       </div>
@@ -1865,10 +1850,10 @@ document.addEventListener("touchend", function(e){
         </button>
         <div class="foodListContent">
           <div class="foodListContentInner">
-            <div class="foodSubItem"><button type="button" class="foodSubBtn" data-tone="f"><span class="foodSubLabel">チーズ類</span><span class="foodSubArrow" aria-hidden="true"></span></button><div class="foodSubContent"><div class="foodSubContentInner"><p class="foodLeaf">モッツァレラ / チェダー / ゴーダ / カマンベール / ブルーチーズ / パルメザン / リコッタ / フェタ / カッテージ</p></div></div></div>
-            <div class="foodSubItem"><button type="button" class="foodSubBtn" data-tone="f"><span class="foodSubLabel">発酵乳</span><span class="foodSubArrow" aria-hidden="true"></span></button><div class="foodSubContent"><div class="foodSubContentInner"><p class="foodLeaf">ヨーグルト（無糖） / ギリシャヨーグルト / サワークリーム / ケフィア</p></div></div></div>
-            <div class="foodSubItem"><button type="button" class="foodSubBtn" data-tone="f"><span class="foodSubLabel">非発酵乳</span><span class="foodSubArrow" aria-hidden="true"></span></button><div class="foodSubContent"><div class="foodSubContentInner"><p class="foodLeaf">バター / 生クリーム（純乳脂肪） / ギー</p></div></div></div>
-            <div class="foodSubItem"><button type="button" class="foodSubBtn" data-tone="f"><span class="foodSubLabel">牛乳</span><span class="foodSubArrow" aria-hidden="true"></span></button><div class="foodSubContent"><div class="foodSubContentInner"><p class="foodLeaf">生乳 / 成分無調整牛乳（A2推奨） / 低温殺菌牛乳</p></div></div></div>
+            <div class="foodSubItem"><button type="button" class="foodSubBtn" data-tone="f"><span class="foodSubLabel">???</span><span class="foodSubArrow" aria-hidden="true"></span></button><div class="foodSubContent"><div class="foodSubContentInner"><p class="foodLeaf">??? / ??? / ??? / ??? / ??? / ??? / ??? / ??? / ???</p></div></div></div>
+            <div class="foodSubItem"><button type="button" class="foodSubBtn" data-tone="f"><span class="foodSubLabel">???</span><span class="foodSubArrow" aria-hidden="true"></span></button><div class="foodSubContent"><div class="foodSubContentInner"><p class="foodLeaf">??? / ??? / ??? / ???</p></div></div></div>
+            <div class="foodSubItem"><button type="button" class="foodSubBtn" data-tone="f"><span class="foodSubLabel">???</span><span class="foodSubArrow" aria-hidden="true"></span></button><div class="foodSubContent"><div class="foodSubContentInner"><p class="foodLeaf">??? / ??? / ???</p></div></div></div>
+            <div class="foodSubItem"><button type="button" class="foodSubBtn" data-tone="f"><span class="foodSubLabel">???</span><span class="foodSubArrow" aria-hidden="true"></span></button><div class="foodSubContent"><div class="foodSubContentInner"><p class="foodLeaf">??? / ??? / ???</p></div></div></div>
           </div>
         </div>
       </div>
@@ -1884,9 +1869,9 @@ document.addEventListener("touchend", function(e){
         </button>
         <div class="foodListContent">
           <div class="foodListContentInner">
-            <div class="foodSubItem"><button type="button" class="foodSubBtn" data-tone="c"><span class="foodSubLabel">芋類</span><span class="foodSubArrow" aria-hidden="true"></span></button><div class="foodSubContent"><div class="foodSubContentInner"><p class="foodLeaf">じゃがいも / 里芋 / 長芋 / 山芋</p></div></div></div>
-            <div class="foodSubItem"><button type="button" class="foodSubBtn" data-tone="c"><span class="foodSubLabel">かぶ系</span><span class="foodSubArrow" aria-hidden="true"></span></button><div class="foodSubContent"><div class="foodSubContentInner"><p class="foodLeaf">大根 / かぶ / にんじん / れんこん / ごぼう</p></div></div></div>
-            <div class="foodSubItem"><button type="button" class="foodSubBtn" data-tone="c"><span class="foodSubLabel">その他</span><span class="foodSubArrow" aria-hidden="true"></span></button><div class="foodSubContent"><div class="foodSubContentInner"><p class="foodLeaf">ほうれん草 / 小松菜 / チンゲン菜 / レタス / キャベツ / 白菜 / 水菜 / ブロッコリー / カリフラワー / 玉ねぎ / 白ねぎ / 青ねぎ / ニラ / しいたけ / まいたけ / えのき / しめじ / エリンギ / マッシュルーム / なめこ / トマト / アボカド / 茄子 / きゅうり / ピーマン / パプリカ / ズッキーニ / ゴーヤ etc.</p></div></div></div>
+            <div class="foodSubItem"><button type="button" class="foodSubBtn" data-tone="c"><span class="foodSubLabel">???</span><span class="foodSubArrow" aria-hidden="true"></span></button><div class="foodSubContent"><div class="foodSubContentInner"><p class="foodLeaf">??? / ??? / ??? / ???</p></div></div></div>
+            <div class="foodSubItem"><button type="button" class="foodSubBtn" data-tone="c"><span class="foodSubLabel">???</span><span class="foodSubArrow" aria-hidden="true"></span></button><div class="foodSubContent"><div class="foodSubContentInner"><p class="foodLeaf">??? / ??? / ??? / ??? / ???</p></div></div></div>
+            <div class="foodSubItem"><button type="button" class="foodSubBtn" data-tone="c"><span class="foodSubLabel">???</span><span class="foodSubArrow" aria-hidden="true"></span></button><div class="foodSubContent"><div class="foodSubContentInner"><p class="foodLeaf">??? / ??? / ??? / ??? / ??? / ??? / ??? / ??? / ??? / ??? / ??? / ??? / ??? / ??? / ??? / ??? / ??? / ??? / ??? / ??? / ??? / ??? / ??? / ??? / ??? / ??? / ??? / ???</p></div></div></div>
           </div>
         </div>
       </div>
@@ -1902,8 +1887,8 @@ document.addEventListener("touchend", function(e){
         </button>
         <div class="foodListContent">
           <div class="foodListContentInner">
-            <div class="foodSubItem"><button type="button" class="foodSubBtn" data-tone="c"><span class="foodSubLabel">イネ科</span><span class="foodSubArrow" aria-hidden="true"></span></button><div class="foodSubContent"><div class="foodSubContentInner"><p class="foodLeaf">白米 / 玄米 / 五穀米 / 雑穀米 / とうもろこし</p></div></div></div>
-            <div class="foodSubItem"><button type="button" class="foodSubBtn" data-tone="c"><span class="foodSubLabel">マメ科</span><span class="foodSubArrow" aria-hidden="true"></span></button><div class="foodSubContent"><div class="foodSubContentInner"><p class="foodLeaf">大豆（枝豆・黒豆・納豆・豆腐） / ひよこ豆 / いんげん豆 / えんどう豆（スナップえんどう・グリーンピース） / そら豆 / 小豆（無糖）</p></div></div></div>
+            <div class="foodSubItem"><button type="button" class="foodSubBtn" data-tone="c"><span class="foodSubLabel">???</span><span class="foodSubArrow" aria-hidden="true"></span></button><div class="foodSubContent"><div class="foodSubContentInner"><p class="foodLeaf">??? / ??? / ??? / ??? / ???</p></div></div></div>
+            <div class="foodSubItem"><button type="button" class="foodSubBtn" data-tone="c"><span class="foodSubLabel">???</span><span class="foodSubArrow" aria-hidden="true"></span></button><div class="foodSubContent"><div class="foodSubContentInner"><p class="foodLeaf">??? / ??? / ??? / ??? / ??? / ???</p></div></div></div>
           </div>
         </div>
       </div>
@@ -1919,9 +1904,9 @@ document.addEventListener("touchend", function(e){
         </button>
         <div class="foodListContent">
           <div class="foodListContentInner">
-            <div class="foodSubItem"><button type="button" class="foodSubBtn" data-tone="c"><span class="foodSubLabel">ベリー類</span><span class="foodSubArrow" aria-hidden="true"></span></button><div class="foodSubContent"><div class="foodSubContentInner"><p class="foodLeaf">ブルーベリー / ラズベリー / ブラックベリー / クランベリー / いちご</p></div></div></div>
-            <div class="foodSubItem"><button type="button" class="foodSubBtn" data-tone="c"><span class="foodSubLabel">柑橘類</span><span class="foodSubArrow" aria-hidden="true"></span></button><div class="foodSubContent"><div class="foodSubContentInner"><p class="foodLeaf">グレープフルーツ / レモン / ライム / ゆず</p></div></div></div>
-            <div class="foodSubItem"><button type="button" class="foodSubBtn" data-tone="c"><span class="foodSubLabel">その他（控えめ）</span><span class="foodSubArrow" aria-hidden="true"></span></button><div class="foodSubContent"><div class="foodSubContentInner"><p class="foodLeaf">バナナ / りんご / 梨 / キウイ / パイナップル / ぶどう / マスカット / みかん / オレンジ / マンゴー / スイカ / メロン / プラム / さくらんぼ / 桃 / 柿 etc.</p></div></div></div>
+            <div class="foodSubItem"><button type="button" class="foodSubBtn" data-tone="c"><span class="foodSubLabel">???</span><span class="foodSubArrow" aria-hidden="true"></span></button><div class="foodSubContent"><div class="foodSubContentInner"><p class="foodLeaf">??? / ??? / ??? / ??? / ???</p></div></div></div>
+            <div class="foodSubItem"><button type="button" class="foodSubBtn" data-tone="c"><span class="foodSubLabel">???</span><span class="foodSubArrow" aria-hidden="true"></span></button><div class="foodSubContent"><div class="foodSubContentInner"><p class="foodLeaf">??? / ??? / ??? / ???</p></div></div></div>
+            <div class="foodSubItem"><button type="button" class="foodSubBtn" data-tone="c"><span class="foodSubLabel">???</span><span class="foodSubArrow" aria-hidden="true"></span></button><div class="foodSubContent"><div class="foodSubContentInner"><p class="foodLeaf">??? / ??? / ??? / ??? / ??? / ??? / ??? / ??? / ??? / ??? / ??? / ??? / ??? / ??? / ??? / ???</p></div></div></div>
           </div>
         </div>
       </div>
@@ -2827,16 +2812,6 @@ function drawCarbChart({series, weekIndex}){
   ctx.setLineDash([]);
 
   ctx.save(); ctx.beginPath(); ctx.rect(padL, padT, plotW, plotH); ctx.clip();
-  // 数値を伏せた軸はくっきりと、推移の線と点だけをぼかす。
-  if ("filter" in ctx) {
-    ctx.filter = "blur(5px)";
-  } else {
-    // Canvas の filter がないブラウザは、描画領域に影だけを残す。
-    ctx.translate(-W, 0);
-    ctx.shadowColor = "#48d1b5";
-    ctx.shadowOffsetX = W;
-    ctx.shadowBlur = 10;
-  }
   ctx.strokeStyle="#48d1b5"; ctx.lineWidth=3;
   ctx.beginPath();
   const pts=[];
@@ -2966,7 +2941,6 @@ function syncScheduleWeekFromChart(idx){
     document.querySelectorAll('#weekList .segBtn').forEach(b=>b.classList.remove('active'));
     wBtn.classList.add('active');
     buildScheduleDays(idx);
-    selectDay(idx * 7);
   }
 }
 
